@@ -11,7 +11,6 @@ if (IS_TEST) {
 
 const datum = fs.readFileSync(dataFile, 'utf8').split('\n')
 
-
 /**
  * Split the digits,
  * @returns {Array} of the split digits as numbers.

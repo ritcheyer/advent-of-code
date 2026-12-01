@@ -120,6 +120,22 @@ expect_output_has "fetch-input reports the skip" "already" "$output"
 expect_contains "existing input is untouched" "abc" "$project/years/2026/day03/input.ts"
 rm -rf "$project"
 
+# --- wrap-input.sh ---
+
+# Inputs such as corrupted-memory puzzles contain characters that are special inside a template literal
+project="$(new_project)"
+tricky=$'mul(2,4)%&${x}`tick`\\back\\slash$notbrace\nsecond line'
+printf '%s\n' "$tricky" | "$project/scripts/wrap-input.sh" > "$project/wrapped.ts" 2>/dev/null
+roundtrip="$(cd "$project" && node -e 'import("./wrapped.ts").then(m => process.stdout.write(m.input))' 2>/dev/null)"
+[ "$roundtrip" = "$tricky" ]
+pass_or_fail "wrap-input round-trips backticks, \${, and backslashes" $?
+
+printf 'plain\ntext\n' | "$project/scripts/wrap-input.sh" > "$project/plain.ts" 2>/dev/null
+roundtrip="$(cd "$project" && node -e 'import("./plain.ts").then(m => process.stdout.write(m.input))' 2>/dev/null)"
+[ "$roundtrip" = $'plain\ntext' ]
+pass_or_fail "wrap-input trims the trailing newline from plain input" $?
+rm -rf "$project"
+
 if [ "$failures" -eq 0 ]; then
   echo "scripts: $checks checks passed"
 else

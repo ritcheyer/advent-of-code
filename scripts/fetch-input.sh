@@ -70,17 +70,7 @@ case "$HTTP_CODE" in
     ;;
 esac
 
-# The input is embedded in a template literal, so these characters would corrupt the file
-if grep -Eq '[`\\]|\$\{' "$BODY_FILE"; then
-  echo "The input contains a backtick, backslash, or \${ and cannot be embedded safely." >&2
-  exit 1
-fi
-
 mkdir -p "$DAY_DIR"
-{
-  printf 'export const input = `\n'
-  cat "$BODY_FILE"
-  printf '`.trim();\n'
-} > "$INPUT_FILE"
+"$SCRIPT_DIR/wrap-input.sh" < "$BODY_FILE" > "$INPUT_FILE"
 
 echo "   ✅ $INPUT_FILE"

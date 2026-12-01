@@ -142,6 +142,7 @@ vite.config.ts.timestamp-*
 # https://adventofcode.com/2025/about#faq_copying
 years/*/day*/input.ts
 years/*/day*/example.ts
+years/*/day*/data/
 
 # Expo local state and macOS metadata
 .expo/

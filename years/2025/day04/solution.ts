@@ -1,4 +1,4 @@
-import { parseLines } from '../utils/parse';
+import { parseLines } from '@/utils/parse';
 
 const ROLL_CHAR = '@';
 const EMPTY_CHAR = '.';

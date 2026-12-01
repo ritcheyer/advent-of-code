@@ -1,4 +1,4 @@
-import { parseLines } from '../utils/parse';
+import { parseLines } from '@/utils/parse';
 
 export function solveDay07Part1(input: string): number {
   // this is the starting location of the tachyon beam

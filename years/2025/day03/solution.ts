@@ -1,4 +1,4 @@
-import { parseLines } from '../utils/parse';
+import { parseLines } from '@/utils/parse';
 
 export function solveDay03Part1(input: string): number {
   const joltageLines = parseLines(input);

@@ -1,4 +1,4 @@
-import { parseGroups } from '../utils/parse';
+import { parseGroups } from '@/utils/parse';
 
 function isIdBetween(num: number, min: number, max: number): boolean {
   return num >= min && num <= max;

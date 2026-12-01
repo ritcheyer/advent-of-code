@@ -1,4 +1,4 @@
-import { parseLines } from '../utils/parse';
+import { parseLines } from '@/utils/parse';
 
 /**
  * Calculate the total of the problem ranges

@@ -1,4 +1,4 @@
-import { parseLines } from '../utils/parse';
+import { parseLines } from '@/utils/parse';
 
 
 export function solveDay01Part1(input: string): number {

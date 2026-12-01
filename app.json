@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Advent of Code 2025",
-    "slug": "aoc-2025-rn",
+    "name": "Advent of Code",
+    "slug": "advent-of-code",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",

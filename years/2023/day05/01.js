@@ -1,9 +1,9 @@
 const fs = require('fs');
 
-const IS_TEST = true
+const isTest = true
 
 // turn the data into an array
-if (IS_TEST) {
+if (isTest) {
   // very simple test
   // fileName = 'simple.txt'
 
@@ -16,7 +16,7 @@ if (IS_TEST) {
 dataFile = `${__dirname}/data/${fileName}`
 
 /**
- * Step 1: Injest the data
+ * Step 1: Take in the data
  */
 const datum = fs.readFileSync(dataFile, 'utf8')
 const dataset = datum.split('\n')

@@ -1,9 +1,9 @@
 const fs = require('fs');
 
-const IS_TEST = false
+const isTest = false
 
 // turn the data into an array
-if (IS_TEST) {
+if (isTest) {
   // very simple test
   // fileName = 'simple.txt';
 
@@ -26,7 +26,7 @@ dataFile = `${__dirname}/data/${fileName}`;
  *  - Directly right of the number
  *  - Diagonally top left or top right
  *  - Diagonally bottom left or bottom right
- * 
+ *
  * Solution:
  * =========
  * 1. Injest the input and store as an array of objects (lines).
@@ -39,7 +39,7 @@ dataFile = `${__dirname}/data/${fileName}`;
  *    - Combine the top, current, and bottom rows; remove all numbers from the string as they don't matter
  *    - Determine is there is a symbol within the substring
  *    - If symbol exists, add it to the part numbers.
- * 
+ *
  */
 
 /**

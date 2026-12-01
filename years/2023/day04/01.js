@@ -1,9 +1,9 @@
 const fs = require('fs');
 
-const IS_TEST = false
+const isTest = false
 
 // turn the data into an array
-if (IS_TEST) {
+if (isTest) {
   // very simple test
   // fileName = 'simple.txt'
 
@@ -31,7 +31,7 @@ for (let card of dataset) {
   let cardTotal = 0;
   const regex = /(.*):(.*)\|(.*)/g;
   const [scratchCard] = card.matchAll(regex)
-  
+
   title = scratchCard[1];
   wins  = ' ' + scratchCard[2] + ' ';
   mine  = ' ' + scratchCard[3] + ' ';
@@ -39,7 +39,7 @@ for (let card of dataset) {
   // make an array and remove all the blanks
   const myNumbers = mine.split(' ').filter(e => e)
 
-  // loop through myNumbers, adding blank spaces before/after the current item so we don't mismatch. 
+  // loop through myNumbers, adding blank spaces before/after the current item so we don't mismatch.
   myNumbers.forEach(item => {
     scratched = ' ' + item + ' ';
 

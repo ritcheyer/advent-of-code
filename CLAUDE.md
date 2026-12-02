@@ -172,11 +172,11 @@ Use utilities from `src/utils/parse.ts`:
 ## Commands
 
 ```bash
-npm install                        # Install dependencies
+npm install                        # Install dependencies (from the public npm registry, set in .npmrc)
 npx expo start                     # Start development server
 npm test                           # Registry unit tests + script integration tests
 npm run typecheck                  # tsc --noEmit
-npm run lint                       # ESLint (eslint-config-expo)
+npm run lint                       # ESLint (typescript-eslint + react-hooks)
 npm run format                     # Prettier; use format:check to only verify
 ./scripts/new-day.sh 2026 7        # Scaffold 2026 Day 7
 ./scripts/fetch-input.sh 2026 7    # Download your 2026 Day 7 input

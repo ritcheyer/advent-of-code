@@ -43,11 +43,9 @@ updates:
         update-types: ['version-update:semver-major', 'version-update:semver-minor']
       - dependency-name: '@types/react'
         update-types: ['version-update:semver-major', 'version-update:semver-minor']
-      # typescript-eslint does not support TypeScript 6.1 or later yet, and ESLint 10 is not supported by Expo's config
+      # typescript-eslint does not support TypeScript 6.1 or later yet
       - dependency-name: 'typescript'
         update-types: ['version-update:semver-major', 'version-update:semver-minor']
-      - dependency-name: 'eslint'
-        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:

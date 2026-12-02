@@ -176,6 +176,8 @@ npm install                        # Install dependencies
 npx expo start                     # Start development server
 npm test                           # Registry unit tests + script integration tests
 npm run typecheck                  # tsc --noEmit
+npm run lint                       # ESLint (eslint-config-expo)
+npm run format                     # Prettier; use format:check to only verify
 ./scripts/new-day.sh 2026 7        # Scaffold 2026 Day 7
 ./scripts/fetch-input.sh 2026 7    # Download your 2026 Day 7 input
 ```

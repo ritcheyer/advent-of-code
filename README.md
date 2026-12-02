@@ -63,13 +63,16 @@ advent-of-code/
 
 Then write the solution in `years/2026/day07/solution.ts`. There are no index files to edit: the app finds the day by its folder. If the day does not show up, restart the dev server.
 
-## Tests
+## Tests and Checks
 
 ```bash
-npm test
+npm test              # registry unit tests and script integration tests
+npm run typecheck     # TypeScript
+npm run lint          # ESLint
+npm run format:check  # Prettier (npm run format fixes it)
 ```
 
-This runs the registry unit tests and the integration tests for the scripts.
+GitHub Actions runs all four on every push and pull request. The Node version is pinned in `.nvmrc` (use `nvm use`).
 
 ## About the Older Years
 

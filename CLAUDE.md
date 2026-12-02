@@ -190,5 +190,5 @@ npm run format                     # Prettier; use format:check to only verify
 
 ## Style Guidelines
 
-- Use the AoC dark theme colors: `#0f0f23` (background), `#00cc00` (green), `#ffff66` (gold)
+- Colors come from `src/theme.ts`, a Tailwind CSS palette: zinc surfaces and text, emerald accent, amber highlight. Never hard-code a color in a component; add a role to the theme instead.
 - Keep the UI minimal - focus is on solving puzzles, not fancy UI

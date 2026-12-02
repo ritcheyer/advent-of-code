@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { StyleSheet, Text, View, ScrollView, TouchableOpacity, Switch } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { registry } from './src/years';
+import { colors } from './src/theme';
 
 interface Results {
   part1: string;
@@ -112,8 +113,8 @@ function Screen() {
         <Switch
           value={useExample}
           onValueChange={setUseExample}
-          trackColor={{ false: '#333340', true: '#ffff66' }}
-          thumbColor={useExample ? '#0f0f23' : '#cccccc'}
+          trackColor={{ false: colors.track, true: colors.highlight }}
+          thumbColor={useExample ? colors.background : colors.text}
         />
         <Text style={[styles.toggleLabel, useExample && styles.toggleLabelActive]}>Example</Text>
       </View>
@@ -178,26 +179,26 @@ function Screen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0f0f23',
+    backgroundColor: colors.background,
   },
   header: {
     padding: 20,
     alignItems: 'center',
     borderBottomWidth: 1,
-    borderBottomColor: '#333340',
+    borderBottomColor: colors.border,
   },
   title: {
     fontSize: 40,
     fontWeight: 'normal',
-    color: '#00cc00',
-    textShadowColor: '#00cc00',
+    color: colors.accent,
+    textShadowColor: colors.accent,
     textShadowOffset: { width: 0, height: 0 },
     textShadowRadius: 10,
     textAlign: 'center',
   },
   subtitle: {
     fontSize: 14,
-    color: '#cccccc',
+    color: colors.text,
     marginTop: 4,
   },
   yearsRow: {
@@ -207,17 +208,17 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     gap: 8,
     borderBottomWidth: 1,
-    borderBottomColor: '#333340',
+    borderBottomColor: colors.border,
   },
   yearButton: {
     paddingHorizontal: 16,
     height: 40,
     borderRadius: 8,
-    backgroundColor: '#1a1a2e',
+    backgroundColor: colors.surface,
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#333340',
+    borderColor: colors.border,
   },
   toggleContainer: {
     flexDirection: 'row',
@@ -226,14 +227,14 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     gap: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#333340',
+    borderBottomColor: colors.border,
   },
   toggleLabel: {
     fontSize: 14,
-    color: '#666666',
+    color: colors.textMuted,
   },
   toggleLabelActive: {
-    color: '#ffff66',
+    color: colors.highlight,
     fontWeight: '600',
   },
   content: {
@@ -250,36 +251,36 @@ const styles = StyleSheet.create({
     width: 56,
     height: 56,
     borderRadius: 8,
-    backgroundColor: '#1a1a2e',
+    backgroundColor: colors.surface,
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#333340',
+    borderColor: colors.border,
   },
   dayButtonSelected: {
-    backgroundColor: '#00cc00',
-    borderColor: '#00cc00',
+    backgroundColor: colors.accent,
+    borderColor: colors.accent,
   },
   dayButtonText: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#cccccc',
+    color: colors.text,
   },
   dayButtonTextSelected: {
-    color: '#0f0f23',
+    color: colors.background,
   },
   resultsContainer: {
     marginTop: 24,
     padding: 16,
-    backgroundColor: '#1a1a2e',
+    backgroundColor: colors.surface,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#333340',
+    borderColor: colors.border,
   },
   resultsTitle: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#ffff66',
+    color: colors.highlight,
     marginBottom: 16,
   },
   resultBox: {
@@ -289,19 +290,19 @@ const styles = StyleSheet.create({
   },
   resultLabel: {
     fontSize: 16,
-    color: '#cccccc',
+    color: colors.text,
     marginRight: 8,
   },
   resultValue: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#00cc00',
+    color: colors.accent,
     fontFamily: 'monospace',
   },
   hint: {
     marginTop: 12,
     fontSize: 12,
-    color: '#666666',
+    color: colors.textMuted,
     fontStyle: 'italic',
   },
 });

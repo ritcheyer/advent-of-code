@@ -1,4 +1,4 @@
-import { parseLines } from "@/utils/parse";
+import { parseLines } from '@/utils/parse';
 
 /**
  *
@@ -24,14 +24,12 @@ function calculateArea(x1: number, y1: number, x2: number, y2: number): number {
   return width * height;
 }
 
-
-
 export function solveDay09Part1(input: string): number {
   const coordinates = parseLines(input);
   let maxPossibleArea = 0;
 
   // parse the coordinates into an array of [x, y] pairs
-  const parsedCoordinates = coordinates.map(coord => coord.split(',').map(Number));
+  const parsedCoordinates = coordinates.map((coord) => coord.split(',').map(Number));
 
   // loop through each pair of coordinates and calculate the area
   for (let i = 0; i < parsedCoordinates.length; i++) {
@@ -61,7 +59,6 @@ type Edge = {
 function buildEdges(tiles: number[][]): Edge[] {
   const edges: Edge[] = [];
   for (let i = 0; i < tiles.length; i++) {
-
     const currentTile = tiles[i];
     const nextTile: number[] = tiles[(i + 1) % tiles.length]; // this is the loop around from end to beginning bit
 
@@ -76,8 +73,7 @@ function buildEdges(tiles: number[][]): Edge[] {
         xMin: Math.min(x1, x2),
         xMax: Math.max(x1, x2),
       });
-     }
-    else {
+    } else {
       edges.push({
         type: 'Vertical' as const,
         yMin: Math.min(y1, y2),
@@ -90,11 +86,7 @@ function buildEdges(tiles: number[][]): Edge[] {
   return edges;
 }
 
-function isValidRectangle(
-  tiles1: number[],
-  tiles2: number[],
-  edges: Edge[]
-): boolean {
+function isValidRectangle(tiles1: number[], tiles2: number[], edges: Edge[]): boolean {
   const [x1, y1] = tiles1;
   const [x2, y2] = tiles2;
   const minX = Math.min(x1, x2);
@@ -106,7 +98,6 @@ function isValidRectangle(
   for (const edge of edges) {
     // This is a horizontal ege at y = edge.yMin
     if (edge.type === 'Horizontal') {
-
       // This is a horizontal edge that is inside the rectangle
       if (edge.yMin > minY && edge.yMax < maxY) {
         // This is a horizontal edge that is inside the rectangle and overlaps horizontally with the rectangle
@@ -117,17 +108,14 @@ function isValidRectangle(
         // This is a horizontal edge that is inside the rectangle and does not overlap horizontally with the rectangle
       }
     } else if (edge.type === 'Vertical') {
-
       // This is a vertical edge at x = edge.xMin
       if (edge.xMin > minX && edge.xMax < maxX) {
-
         // This is a vertical edge that is inside the rectangle and overlaps vertically with the rectangle
         if (edge.yMin < maxY && edge.yMax > minY) {
           isValidEdge = false;
           break;
         }
       }
-
     }
   }
   return isValidEdge;
@@ -138,15 +126,12 @@ export function solveDay09Part2(input: string): number {
   let maxPossibleArea = 0;
 
   // parse the coordinates into an array of [x, y] pairs
-  const parsedCoordinates = coordinates.map((coord) =>
-    coord.split(',').map(Number)
-  );
+  const parsedCoordinates = coordinates.map((coord) => coord.split(',').map(Number));
 
   const edges = buildEdges(parsedCoordinates);
 
   for (let i = 0; i < parsedCoordinates.length; i++) {
     for (let j = i + 1; j < parsedCoordinates.length; j++) {
-
       const isValid = isValidRectangle(parsedCoordinates[i], parsedCoordinates[j], edges);
 
       if (isValid) {
@@ -154,7 +139,8 @@ export function solveDay09Part2(input: string): number {
           parsedCoordinates[i][0],
           parsedCoordinates[i][1],
           parsedCoordinates[j][0],
-          parsedCoordinates[j][1]);
+          parsedCoordinates[j][1],
+        );
         if (area > maxPossibleArea) {
           maxPossibleArea = area;
         }
@@ -164,4 +150,3 @@ export function solveDay09Part2(input: string): number {
 
   return maxPossibleArea;
 }
-

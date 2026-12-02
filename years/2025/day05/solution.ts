@@ -4,7 +4,6 @@ function isIdBetween(num: number, min: number, max: number): boolean {
   return num >= min && num <= max;
 }
 
-
 export function solveDay05Part1(input: string): number {
   const [ranges, ids] = parseGroups(input);
 
@@ -19,7 +18,8 @@ export function solveDay05Part1(input: string): number {
     ranges.some((range) => {
       const [rangeMin, rangeMax] = range.split('-').map(Number);
       return isIdBetween(Number(id), rangeMin, rangeMax);
-    })).length;
+    }),
+  ).length;
 
   /**
    * Keeping this logic around as it was my first successful attemp.
@@ -69,12 +69,13 @@ export function solveDay05Part2(input: string): number {
     if (index === 0) {
       mergedRanges.push(range);
     } else {
-
-      const [prevRangeMin, prevRangeMax] =
-        mergedRanges[mergedRanges.length - 1].split('-').map(Number);
+      const [prevRangeMin, prevRangeMax] = mergedRanges[mergedRanges.length - 1]
+        .split('-')
+        .map(Number);
 
       if (currRangeMin <= prevRangeMax) {
-        mergedRanges[mergedRanges.length - 1] = `${prevRangeMin}-${Math.max(prevRangeMax, currRangeMax)}`;  // update last merged range
+        mergedRanges[mergedRanges.length - 1] =
+          `${prevRangeMin}-${Math.max(prevRangeMax, currRangeMax)}`; // update last merged range
       } else {
         mergedRanges.push(range);
       }

@@ -2,7 +2,11 @@ function difference(a: number, b: number): number {
   return Math.abs(a - b);
 }
 
-const isSetSafe = (current: number, next: number | undefined, initialDirection: string): boolean => {
+const isSetSafe = (
+  current: number,
+  next: number | undefined,
+  initialDirection: string,
+): boolean => {
   if (next === undefined) return true;
 
   // Eliminate pairs if the difference is 0 OR

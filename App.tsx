@@ -1,13 +1,6 @@
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
-import {
-  StyleSheet,
-  Text,
-  View,
-  ScrollView,
-  TouchableOpacity,
-  Switch,
-} from 'react-native';
+import { StyleSheet, Text, View, ScrollView, TouchableOpacity, Switch } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { registry } from './src/years';
 
@@ -95,7 +88,7 @@ function Screen() {
 
       {/* Year Selector */}
       <View style={styles.yearsRow}>
-        {years.map(year => (
+        {years.map((year) => (
           <TouchableOpacity
             key={year}
             style={[styles.yearButton, selectedYear === year && styles.dayButtonSelected]}
@@ -121,27 +114,19 @@ function Screen() {
           trackColor={{ false: '#333340', true: '#ffff66' }}
           thumbColor={useExample ? '#0f0f23' : '#cccccc'}
         />
-        <Text style={[styles.toggleLabel, useExample && styles.toggleLabelActive]}>
-          Example
-        </Text>
+        <Text style={[styles.toggleLabel, useExample && styles.toggleLabelActive]}>Example</Text>
       </View>
 
       <ScrollView style={styles.content}>
         <View style={styles.daysGrid}>
-          {registry.getDays(selectedYear).map(day => (
+          {registry.getDays(selectedYear).map((day) => (
             <TouchableOpacity
               key={day}
-              style={[
-                styles.dayButton,
-                selectedDay === day && styles.dayButtonSelected,
-              ]}
+              style={[styles.dayButton, selectedDay === day && styles.dayButtonSelected]}
               onPress={() => runSolution(day)}
             >
               <Text
-                style={[
-                  styles.dayButtonText,
-                  selectedDay === day && styles.dayButtonTextSelected,
-                ]}
+                style={[styles.dayButtonText, selectedDay === day && styles.dayButtonTextSelected]}
               >
                 {day}
               </Text>
@@ -157,20 +142,23 @@ function Screen() {
             <View style={styles.resultBox}>
               <Text style={styles.resultLabel}>Part 1:</Text>
               <Text style={styles.resultValue}>
-                {results.part1}{getVerificationIcon(results.part1Correct)}
+                {results.part1}
+                {getVerificationIcon(results.part1Correct)}
               </Text>
             </View>
             <View style={styles.resultBox}>
               <Text style={styles.resultLabel}>Part 2:</Text>
               <Text style={styles.resultValue}>
-                {results.part2}{getVerificationIcon(results.part2Correct)}
+                {results.part2}
+                {getVerificationIcon(results.part2Correct)}
               </Text>
             </View>
             {results.missingInput && (
               <Text style={styles.hint}>
-                💡 No {useExample ? 'example' : 'real'} input yet. Add it to years/{selectedYear}/day
-                {String(selectedDay).padStart(2, '0')}/
-                {useExample ? 'example.ts' : 'input.ts'} (scripts/fetch-input.sh fetches real inputs).
+                💡 No {useExample ? 'example' : 'real'} input yet. Add it to years/{selectedYear}
+                /day
+                {String(selectedDay).padStart(2, '0')}/{useExample ? 'example.ts' : 'input.ts'}{' '}
+                (scripts/fetch-input.sh fetches real inputs).
               </Text>
             )}
             {useExample && !results.missingInput && (

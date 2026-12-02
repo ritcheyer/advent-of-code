@@ -10,19 +10,15 @@ import { parseLines } from '@/utils/parse';
 function calculateTotal(
   problemRanges: number[][],
   paddedLines: string[],
-  extractNumbers: (dataLines: string[], start: number, end: number) => number[]
+  extractNumbers: (dataLines: string[], start: number, end: number) => number[],
 ): number {
   let total = 0;
   for (let range of problemRanges) {
     const [start, end] = range;
     const numbers = extractNumbers(paddedLines.slice(0, -1), start, end);
-    const operation = paddedLines[paddedLines.length - 1]
-      .slice(start, end + 1)
-      .trim();
+    const operation = paddedLines[paddedLines.length - 1].slice(start, end + 1).trim();
     const result =
-      operation === '+'
-        ? numbers.reduce((a, b) => a + b, 0)
-        : numbers.reduce((a, b) => a * b, 1);
+      operation === '+' ? numbers.reduce((a, b) => a + b, 0) : numbers.reduce((a, b) => a * b, 1);
     total += result;
   }
   return total;
@@ -36,8 +32,11 @@ function calculateTotal(
  * @returns The numbers extracted from the data lines
  */
 const extractNumbersHorizontally = (dataLines: string[], start: number, end: number): number[] => {
-  return dataLines.map(line => line.slice(start, end + 1).trim()).filter(s => s !== '').map(Number);
-}
+  return dataLines
+    .map((line) => line.slice(start, end + 1).trim())
+    .filter((s) => s !== '')
+    .map(Number);
+};
 
 /**
  * Extract the numbers vertically from the data lines
@@ -61,7 +60,7 @@ const extractNumbersVertically = (dataLines: string[], start: number, end: numbe
     }
   }
   return numbers;
-}
+};
 
 /**
  * Find columns that are entirely spaces (separators between problems)
@@ -115,7 +114,6 @@ function findProblemRanges(separatorColumns: number[], maxLength: number): numbe
   return problemRanges;
 }
 
-
 /**
  * Solve part 1 of day 6
  *
@@ -133,7 +131,7 @@ export function solveDay06Part1(input: string): number {
 
   // Pad lines to uniform length
   const maxLength = lines.reduce((max, line) => Math.max(max, line.length), 0);
-  const paddedLines = lines.map(line => line.padEnd(maxLength, ' '));
+  const paddedLines = lines.map((line) => line.padEnd(maxLength, ' '));
 
   // Find separators and problem ranges
   const separatorColumns = findSeparatorColumns(paddedLines);
@@ -159,7 +157,7 @@ export function solveDay06Part2(input: string): number {
 
   // Pad lines to uniform length
   const maxLength = lines.reduce((max, line) => Math.max(max, line.length), 0);
-  const paddedLines = lines.map(line => line.padEnd(maxLength, ' '));
+  const paddedLines = lines.map((line) => line.padEnd(maxLength, ' '));
 
   // Find separators and problem ranges
   const separatorColumns = findSeparatorColumns(paddedLines);
@@ -167,4 +165,3 @@ export function solveDay06Part2(input: string): number {
 
   return calculateTotal(problemRanges, paddedLines, extractNumbersVertically);
 }
-

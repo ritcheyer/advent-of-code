@@ -1,4 +1,4 @@
-import { parseLines } from "@/utils/parse";
+import { parseLines } from '@/utils/parse';
 
 /**
  * Calculate the straight line distance between two points in 3D space.
@@ -78,7 +78,7 @@ export function solveDay08Part1(input: string): number {
 
   // Create an array of distances between every pair of boxes.
   // With N boxes, this produces N*(N-1)/2 pairs.
-  const distances: { boxA: number, boxB: number, distance: number }[] = [];
+  const distances: { boxA: number; boxB: number; distance: number }[] = [];
   for (let i = 0; i < boxCoordinates.length; i++) {
     for (let j = i + 1; j < boxCoordinates.length; j++) {
       const distance = straightLineDistance(boxCoordinates[i], boxCoordinates[j]);
@@ -136,7 +136,7 @@ export function solveDay08Part2(input: string): number {
 
   // Create an array of distances between every pair of boxes.
   // With N boxes, this produces N*(N-1)/2 pairs.
-  const distances: { boxA: number, boxB: number, distance: number }[] = [];
+  const distances: { boxA: number; boxB: number; distance: number }[] = [];
   for (let i = 0; i < boxCoordinates.length; i++) {
     for (let j = i + 1; j < boxCoordinates.length; j++) {
       const distance = straightLineDistance(boxCoordinates[i], boxCoordinates[j]);

@@ -6,7 +6,7 @@ import { createRegistry, type ModuleMap } from './registry';
  * @returns Lazy module loaders for each file the context found.
  */
 function toModuleMap(context: RequireContext): ModuleMap {
-  return Object.fromEntries(context.keys().map(key => [key, () => context(key)]));
+  return Object.fromEntries(context.keys().map((key) => [key, () => context(key)]));
 }
 
 export const registry = createRegistry({

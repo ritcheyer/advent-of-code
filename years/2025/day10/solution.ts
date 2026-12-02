@@ -7,4 +7,3 @@ export function solveDay10Part2(input: string): number {
   // TODO: Implement part 2
   return 0;
 }
-

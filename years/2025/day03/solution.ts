@@ -68,7 +68,6 @@ export function solveDay03Part2(input: string): number {
     let resultString = '';
 
     while (digitsRemaining > 0) {
-
       windowEnd = joltageLineLength - digitsRemaining;
 
       const window = joltageLine.slice(startIndex, windowEnd + 1);
@@ -89,7 +88,6 @@ export function solveDay03Part2(input: string): number {
 
     // Push the integer result to the joltages array.
     joltages.push(joltage);
-
   });
 
   const sum = joltages.reduce((a, b) => a + b, 0);

@@ -13,7 +13,6 @@ const directions = [
   [1, 1],
 ];
 
-
 export function solveDay04Part1(input: string): number {
   const grid = parseLines(input);
   // console.log(grid);
@@ -40,7 +39,7 @@ export function solveDay04Part1(input: string): number {
       if (thisCharacter === ROLL_CHAR) {
         const neighborArray = getNeighbors(grid, rowIndex, colIndex);
         const count = neighborArray.filter(
-          (neighborCharacter) => neighborCharacter === ROLL_CHAR
+          (neighborCharacter) => neighborCharacter === ROLL_CHAR,
         ).length;
         if (count < 4) {
           rollCount++;
@@ -64,7 +63,6 @@ export function solveDay04Part2(input: string): number {
 
   let canRemoveRolls = true;
 
-
   const getNeighbors = (grid: string[][], rowIndex: number, colIndex: number) => {
     const neighbors: string[] = [];
     directions.forEach(([dx, dy]) => {
@@ -85,13 +83,12 @@ export function solveDay04Part2(input: string): number {
         if (thisCharacter === ROLL_CHAR) {
           const neighborArray = getNeighbors(mutableGrid, rowIndex, colIndex);
           const count = neighborArray.filter(
-            (neighborCharacter) => neighborCharacter === ROLL_CHAR
+            (neighborCharacter) => neighborCharacter === ROLL_CHAR,
           ).length;
           if (count < 4) {
             rollCount++;
             removableRolls.push([rowIndex, colIndex] as [number, number]);
           }
-
         }
       });
     });
@@ -112,4 +109,3 @@ export function solveDay04Part2(input: string): number {
   // console.log('rollCount', rollCount);
   return rollCount;
 }
-

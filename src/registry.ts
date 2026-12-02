@@ -65,14 +65,14 @@ export function createRegistry(modules: {
 
   return {
     getYears() {
-      const years = [solutions, inputs, examples].flatMap(index => [...index.keys()].map(yearOf));
+      const years = [solutions, inputs, examples].flatMap((index) => [...index.keys()].map(yearOf));
       return [...new Set(years)].sort((a, b) => a - b);
     },
 
     getDays(year) {
       return [...solutions.keys()]
-        .filter(key => yearOf(key) === year)
-        .map(key => Number(key.split('/')[1]))
+        .filter((key) => yearOf(key) === year)
+        .map((key) => Number(key.split('/')[1]))
         .sort((a, b) => a - b);
     },
 

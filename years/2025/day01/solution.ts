@@ -1,6 +1,5 @@
 import { parseLines } from '@/utils/parse';
 
-
 export function solveDay01Part1(input: string): number {
   const sequence = parseLines(input);
 
@@ -9,7 +8,7 @@ export function solveDay01Part1(input: string): number {
   let instructionValue = 0;
   let passwordCount = 0;
 
-  sequence.forEach(instruction => {
+  sequence.forEach((instruction) => {
     // string replace L with minus sign
     instruction = instruction.replace('L', '-');
 
@@ -29,7 +28,6 @@ export function solveDay01Part1(input: string): number {
 
     // the new dial value is the current location on the dial after the instruction
     dialValue = equation;
-
   });
 
   return passwordCount;
@@ -82,5 +80,3 @@ export function solveDay01Part2(input: string): number {
 
   return passwordCount;
 }
-
-

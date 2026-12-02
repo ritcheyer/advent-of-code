@@ -10,7 +10,6 @@ export function solveDay02Part1(input: string): number {
 
   // split the range into first and last ID
   ranges.forEach((range) => {
-
     const [firstId, lastId] = range.split('-');
     const firstIdInt = parseInt(firstId);
     const lastIdInt = parseInt(lastId);
@@ -19,7 +18,6 @@ export function solveDay02Part1(input: string): number {
 
     // Loop through each ID in the range
     for (let i = firstIdInt; i <= lastIdInt; i++) {
-
       const currentId = i;
       // console.log(currentId);
 
@@ -48,8 +46,6 @@ export function solveDay02Part1(input: string): number {
 
       // console.log(invalidIds);
     }
-
-
   });
   const sum = invalidIds.reduce((a, b) => a + b, 0);
 
@@ -67,7 +63,6 @@ export function solveDay02Part2(input: string): number {
 
   // split the range into first and last ID
   ranges.forEach((range) => {
-
     const [firstId, lastId] = range.split('-');
     const firstIdInt = parseInt(firstId);
     const lastIdInt = parseInt(lastId);
@@ -79,7 +74,6 @@ export function solveDay02Part2(input: string): number {
       const validDivisors: number[] = [];
       const currentId = i;
       // console.log('currentId', currentId);
-
 
       const currentIdString = currentId.toString();
       const currentIdLength = currentIdString.length;
@@ -119,8 +113,6 @@ export function solveDay02Part2(input: string): number {
         }
       });
     }
-
-
   });
 
   const sum = invalidIds.reduce((a, b) => a + b, 0);
@@ -129,4 +121,3 @@ export function solveDay02Part2(input: string): number {
 
   return sum;
 }
-

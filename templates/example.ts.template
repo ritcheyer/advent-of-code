@@ -1,0 +1,4 @@
+export const example = ``.trim();
+
+// Answers for the example, taken from the puzzle description
+export const expected: { part1?: number | string; part2?: number | string } = {};

@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Advent of Code 2025",
-    "slug": "aoc-2025-rn",
+    "name": "Advent of Code",
+    "slug": "advent-of-code",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -10,7 +10,7 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#0f0f23"
+      "backgroundColor": "#09090b"
     },
     "ios": {
       "supportsTablet": true
@@ -18,7 +18,7 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#0f0f23"
+        "backgroundColor": "#09090b"
       }
     },
     "web": {
@@ -27,5 +27,3 @@
     }
   }
 }
-
-

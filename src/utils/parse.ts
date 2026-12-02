@@ -2,7 +2,10 @@
  * Parse input string into lines, filtering out empty lines
  */
 export function parseLines(input: string): string[] {
-  return input.trim().split('\n').filter(line => line.length > 0);
+  return input
+    .trim()
+    .split('\n')
+    .filter((line) => line.length > 0);
 }
 
 /**
@@ -16,7 +19,10 @@ export function parseLinesWithEmpty(input: string): string[] {
  * Parse input into groups separated by blank lines
  */
 export function parseGroups(input: string): string[][] {
-  return input.trim().split('\n\n').map(group => group.split('\n'));
+  return input
+    .trim()
+    .split('\n\n')
+    .map((group) => group.split('\n'));
 }
 
 /**
@@ -30,14 +36,12 @@ export function parseNumbers(line: string): number[] {
  * Parse input into a 2D grid of characters
  */
 export function parseGrid(input: string): string[][] {
-  return parseLines(input).map(line => line.split(''));
+  return parseLines(input).map((line) => line.split(''));
 }
 
 /**
  * Parse input into a 2D grid of numbers
  */
 export function parseNumberGrid(input: string): number[][] {
-  return parseLines(input).map(line => line.split('').map(Number));
+  return parseLines(input).map((line) => line.split('').map(Number));
 }
-
-

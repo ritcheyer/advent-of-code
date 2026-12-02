@@ -25,33 +25,56 @@ You are a **pair programming buddy**, not a cheatsheet. Help me learn and discov
 
 ## Project Overview
 
-This is a React Native (Expo) app for solving Advent of Code 2025 puzzles. Each day's puzzle has two parts with separate solutions.
+This is a React Native (Expo) app for solving Advent of Code puzzles from every year, currently 2023 through 2026. Each day's puzzle has two parts with separate solutions, and everything for a year lives together in `years/YYYY/`.
+
+## Puzzle Text and Inputs Are Never Committed
+
+Advent of Code asks that code repositories not include puzzle text or personal puzzle inputs (see the FAQ at https://adventofcode.com/2025/about#faq_copying). This repo is public, so:
+
+- Never commit, paste, or write real puzzle inputs, example inputs, or any puzzle text into a tracked file. That includes notes, READMEs, code comments, and test fixtures.
+- Inputs and examples live in `input.ts`, `example.ts`, and `data/` inside each day's folder. These are gitignored, so check `git status` before committing and never use `git add -A` blindly.
+- Notes and READMEs must be in the user's own words. A README may link to the puzzle (`https://adventofcode.com/YYYY/day/N`) and give its title.
+- Never publish an answer to a real puzzle input.
+- Advent of Code's FAQ also asks people not to use AI to solve the puzzles, which is why the No Spoilers Rule above applies.
 
 ## Tech Stack
 
-- **Framework**: React Native with Expo SDK 52
-- **Language**: TypeScript (strict mode)
+- **Framework**: React Native with Expo SDK 58 (React 19)
+- **Language**: TypeScript 6 (strict mode)
 - **Styling**: React Native StyleSheet (no external UI libraries)
 
 ## Project Structure
 
 ```plaintext
-2025-adventofcode/
+advent-of-code/
+├── years/
+│   └── 2026/                 # One folder per year
+│       └── day01/            # Everything for one day lives together
+│           ├── solution.ts   # exports solveDay01Part1 / solveDay01Part2 (committed)
+│           ├── notes.md      # the user's own planning notes (committed)
+│           ├── input.ts      # real puzzle input (gitignored)
+│           └── example.ts    # example input + expected answers (gitignored)
 ├── src/
-│   ├── inputs/       # Input data as TS modules
-│   │   ├── day01.ts  # exports { example, input }
-│   │   └── index.ts  # getInput(day, useExample)
-│   ├── solutions/    # One file per day (day01.ts, day02.ts, ...)
-│   │   └── index.ts  # Exports all solutions + expected answers
-│   └── utils/        # Shared parsing and helper utilities
-│       └── parse.ts  # Common parsing functions
-├── notes/            # Planning notes for each day
-├── scripts/          # Automation scripts
-│   └── new-day.sh    # Scaffold and register a new day
-├── templates/        # Templates for new days
-├── App.tsx           # Main UI with Example/Real toggle
-└── [config files]    # package.json, tsconfig.json, etc.
+│   ├── registry.ts           # Looks up solutions/inputs/examples by year and day
+│   ├── registry.test.ts      # Unit tests for the registry
+│   ├── years.ts              # Feeds the registry from Metro's require.context
+│   ├── runDay.ts             # Runs both parts of a day on example or real input
+│   ├── runDay.test.ts        # Unit tests for runDay
+│   ├── theme.ts              # Tailwind palette color roles
+│   ├── theme.test.ts         # Theme tests (valid hex, no raw colors in App.tsx)
+│   └── utils/                # Shared parsing and helper utilities
+│       └── parse.ts          # Common parsing functions
+├── scripts/                  # Automation scripts
+│   ├── new-day.sh            # Scaffold a day: new-day.sh <year> <day>
+│   ├── fetch-input.sh        # Download your real input: fetch-input.sh <year> <day>
+│   ├── wrap-input.sh         # Wraps raw text into an input.ts file (used by fetch-input.sh)
+│   └── test-scripts.sh       # Integration tests for the scripts
+├── templates/                # Templates for new days
+├── App.tsx                   # Main UI with year selector and Example/Real toggle
+└── [config files]            # package.json, tsconfig.json, etc.
 ```
+
+Days are discovered automatically from the files under `years/`, so there are no index files to edit. Some 2023 and 2024 days were ported from standalone Node scripts and may have an unfinished Part 2 (the template stub, which returns 0). A few unported scripts remain as plain `.js` files in their day folder.
 
 ## Coding Conventions
 
@@ -59,13 +82,14 @@ This is a React Native (Expo) app for solving Advent of Code 2025 puzzles. Each 
 
 - Each day's solution file exports two functions: `solveDayXXPart1(input: string)` and `solveDayXXPart2(input: string)`
 - Functions should return `number | string` (most AoC answers are numbers)
-- Import parsing utilities from `../utils/parse`
+- Import parsing utilities from `@/utils/parse` (the `@/` alias points at `src/`, so it works from any folder depth)
 - Keep solutions self-contained within their day file unless sharing complex utilities
+- Solutions receive the input already trimmed, so don't rely on a trailing newline
 
 ### Naming
 
-- Solution files: `dayXX.ts` (zero-padded, e.g., `day01.ts`, `day12.ts`)
-- Input files: `dayXX.ts` (matching solution file names)
+- Day folders: `years/YYYY/dayXX/` (zero-padded, e.g., `years/2026/day01`, `years/2026/day12`)
+- Files in a day folder: `solution.ts`, `notes.md`, `input.ts`, `example.ts`
 - Solution functions: `solveDayXXPart1`, `solveDayXXPart2`
 
 ### Documentation
@@ -77,13 +101,13 @@ This is a React Native (Expo) app for solving Advent of Code 2025 puzzles. Each 
 
 Use multi-line commit messages with a subject line and detailed body:
 
-- **Subject line**: `Day X Part Y: Brief description ⭐` (or ⭐⭐ for both parts)
+- **Subject line**: `YYYY Day X Part Y: Brief description ⭐` (or ⭐⭐ for both parts)
 - **Body**: Include what was solved, approach taken, key learnings, and any bugs fixed
 
 Example:
 
 ```
-Day 9 Part 2: Validate rectangles using polygon edge intersection ⭐⭐
+2025 Day 9 Part 2: Validate rectangles using polygon edge intersection ⭐⭐
 
 - Part 2 constraint: rectangles must fit entirely inside the polygon
 - Built polygon edges from consecutive red tiles (with wrap-around)
@@ -94,45 +118,49 @@ Day 9 Part 2: Validate rectangles using polygon edge intersection ⭐⭐
 
 ### Adding a New Day
 
-Run the scaffolding script:
+Run the scaffolding script, then fetch the real input:
 
 ```bash
-./scripts/new-day.sh <day_number>
-# Example: ./scripts/new-day.sh 7
+./scripts/new-day.sh <year> <day_number>
+./scripts/fetch-input.sh <year> <day_number>
+# Example: ./scripts/new-day.sh 2026 7
 ```
 
-This automatically:
+`new-day.sh` creates `years/YYYY/dayXX/` with:
 
-1. Creates `src/inputs/dayXX.ts` with `example` and `input` exports
-2. Creates `src/solutions/dayXX.ts` with part1 and part2 functions
-3. Creates `notes/dayXX.md` with a blank scaffold
-4. Registers the day in both index files
+1. `solution.ts` with part1 and part2 functions
+2. `notes.md` with a blank scaffold
+3. `input.ts` (empty, gitignored)
+4. `example.ts` (empty, gitignored)
 
-After scaffolding, fill in the expected example answers in `src/solutions/index.ts`.
+It never overwrites existing files, and there are no index files to update because the app discovers the day on its own. If the new day does not show up in the app, restart the dev server.
 
-### Input Files (src/inputs/dayXX.ts)
+`fetch-input.sh` downloads your real input using the `AOC_SESSION` cookie in a gitignored `.env` (copy `.env.example`). It never fetches an input that is already on disk. Puzzles unlock at midnight Eastern.
+
+After scaffolding, paste the example from the puzzle description into `example.ts` and fill in its expected answers.
+
+### Input Files (gitignored)
+
+`input.ts` exports the real input:
+
+```typescript
+export const input = `
+...your puzzle input...
+`.trim();
+```
+
+`example.ts` exports the example and the answers the puzzle description gives for it, which the app uses to show a check mark:
 
 ```typescript
 export const example = `
-3   4
-4   3
+...the example from the puzzle description...
 `.trim();
 
-export const input = `
-// paste your real puzzle input here
-`.trim();
+// Answers for the example, taken from the puzzle description
+export const expected: { part1?: number | string; part2?: number | string } = { part1: 0, part2: 0 };
 ```
 
-### Expected Answers (src/solutions/index.ts)
-
-```typescript
-{
-  day: 1,
-  part1: solveDay01Part1,
-  part2: solveDay01Part2,
-  example: { part1: 11, part2: 31 },  // from puzzle description
-}
-```
+A day has one example. When the two parts use different examples, use one and leave the other part's expected answer out.
 
 ## Common Parsing Patterns
 
@@ -148,12 +176,23 @@ Use utilities from `src/utils/parse.ts`:
 ## Commands
 
 ```bash
-npm install               # Install dependencies
-npx expo start            # Start development server
-./scripts/new-day.sh 7    # Scaffold Day 7 (creates files + registers)
+npm install                        # Install dependencies (from the public npm registry, set in .npmrc)
+npx expo start                     # Start development server
+npm test                           # Registry unit tests + script integration tests
+npm run typecheck                  # tsc --noEmit
+npm run lint                       # ESLint (typescript-eslint + react-hooks)
+npm run format                     # Prettier; use format:check to only verify
+./scripts/new-day.sh 2026 7        # Scaffold 2026 Day 7
+./scripts/fetch-input.sh 2026 7    # Download your 2026 Day 7 input
 ```
+
+## Testing
+
+- Tests live next to the code they cover. `src/*.test.ts` run with Node's built-in test runner, and `scripts/test-scripts.sh` runs the scripts against a temporary copy of the project.
+- Tests must never contain real puzzle inputs, examples, or puzzle text, because those can't be committed.
+- Solutions are checked in the app itself: with the Example toggle on, a day shows a check mark when its output matches `expected` in `example.ts`.
 
 ## Style Guidelines
 
-- Use the AoC dark theme colors: `#0f0f23` (background), `#00cc00` (green), `#ffff66` (gold)
+- Colors come from `src/theme.ts`, a Tailwind CSS palette: zinc surfaces and text, emerald accent, amber highlight. Never hard-code a color in a component; add a role to the theme instead.
 - Keep the UI minimal - focus is on solving puzzles, not fancy UI

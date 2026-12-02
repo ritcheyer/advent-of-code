@@ -6,9 +6,9 @@ import {
   View,
   ScrollView,
   TouchableOpacity,
-  SafeAreaView,
   Switch,
 } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { registry } from './src/years';
 
 interface Results {
@@ -20,6 +20,14 @@ interface Results {
 }
 
 export default function App() {
+  return (
+    <SafeAreaProvider>
+      <Screen />
+    </SafeAreaProvider>
+  );
+}
+
+function Screen() {
   const years = registry.getYears();
   const [chosenYear, setChosenYear] = useState<number | null>(null);
   // Default to the most recent year
@@ -193,7 +201,9 @@ const styles = StyleSheet.create({
     fontSize: 40,
     fontWeight: 'normal',
     color: '#00cc00',
-    textShadow: '0 0 10px #00cc00',
+    textShadowColor: '#00cc00',
+    textShadowOffset: { width: 0, height: 0 },
+    textShadowRadius: 10,
     textAlign: 'center',
   },
   subtitle: {

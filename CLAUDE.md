@@ -39,8 +39,8 @@ Advent of Code asks that code repositories not include puzzle text or personal p
 
 ## Tech Stack
 
-- **Framework**: React Native with Expo SDK 52
-- **Language**: TypeScript (strict mode)
+- **Framework**: React Native with Expo SDK 58 (React 19)
+- **Language**: TypeScript 6 (strict mode)
 - **Styling**: React Native StyleSheet (no external UI libraries)
 
 ## Project Structure

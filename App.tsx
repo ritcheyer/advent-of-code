@@ -68,6 +68,7 @@ function Screen() {
       }
 
       setResults({ part1, part2, part1Correct, part2Correct });
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
       setResults({ part1: 'Error', part2: 'Error' });
     }

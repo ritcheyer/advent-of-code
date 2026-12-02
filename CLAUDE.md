@@ -58,6 +58,10 @@ advent-of-code/
 │   ├── registry.ts           # Looks up solutions/inputs/examples by year and day
 │   ├── registry.test.ts      # Unit tests for the registry
 │   ├── years.ts              # Feeds the registry from Metro's require.context
+│   ├── runDay.ts             # Runs both parts of a day on example or real input
+│   ├── runDay.test.ts        # Unit tests for runDay
+│   ├── theme.ts              # Tailwind palette color roles
+│   ├── theme.test.ts         # Theme tests (valid hex, no raw colors in App.tsx)
 │   └── utils/                # Shared parsing and helper utilities
 │       └── parse.ts          # Common parsing functions
 ├── scripts/                  # Automation scripts
@@ -184,7 +188,7 @@ npm run format                     # Prettier; use format:check to only verify
 
 ## Testing
 
-- Tests live next to the code they cover. `src/registry.test.ts` runs with Node's built-in test runner, and `scripts/test-scripts.sh` runs the scripts against a temporary copy of the project.
+- Tests live next to the code they cover. `src/*.test.ts` run with Node's built-in test runner, and `scripts/test-scripts.sh` runs the scripts against a temporary copy of the project.
 - Tests must never contain real puzzle inputs, examples, or puzzle text, because those can't be committed.
 - Solutions are checked in the app itself: with the Example toggle on, a day shows a check mark when its output matches `expected` in `example.ts`.
 

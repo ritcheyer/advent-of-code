@@ -4,14 +4,7 @@ import { StyleSheet, Text, View, ScrollView, TouchableOpacity, Switch } from 're
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { registry } from './src/years';
 import { colors } from './src/theme';
-
-interface Results {
-  part1: string;
-  part2: string;
-  part1Correct?: boolean;
-  part2Correct?: boolean;
-  missingInput?: boolean;
-}
+import { runDay, type Results } from './src/runDay';
 
 export default function App() {
   return (
@@ -37,41 +30,18 @@ function Screen() {
   };
 
   const runSolution = (day: number) => {
-    const solution = registry.getSolution(selectedYear, day);
-    if (!solution) return;
+    const dayResults = runDay(registry, selectedYear, day, useExample);
+    if (!dayResults) return;
 
     setSelectedDay(day);
+    setResults(dayResults);
+  };
 
-    // Inputs are not committed, so they may not have been fetched yet
-    if (!registry.hasInput(selectedYear, day, useExample)) {
-      setResults({ part1: '-', part2: '-', missingInput: true });
-      return;
-    }
-
-    const input = registry.getInput(selectedYear, day, useExample);
-
-    try {
-      const part1 = String(solution.part1(input));
-      const part2 = String(solution.part2(input));
-
-      // Check against expected example answers
-      let part1Correct: boolean | undefined;
-      let part2Correct: boolean | undefined;
-
-      if (useExample) {
-        const expected = registry.getExpected(selectedYear, day);
-        if (expected.part1 !== undefined) {
-          part1Correct = part1 === String(expected.part1);
-        }
-        if (expected.part2 !== undefined) {
-          part2Correct = part2 === String(expected.part2);
-        }
-      }
-
-      setResults({ part1, part2, part1Correct, part2Correct });
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    } catch (error) {
-      setResults({ part1: 'Error', part2: 'Error' });
+  // Re-run the selected day so the results always belong to the mode shown
+  const changeMode = (example: boolean) => {
+    setUseExample(example);
+    if (selectedDay !== null) {
+      setResults(runDay(registry, selectedYear, selectedDay, example) ?? null);
     }
   };
 
@@ -107,16 +77,20 @@ function Screen() {
 
       {/* Example Toggle */}
       <View style={styles.toggleContainer}>
-        <Text style={[styles.toggleLabel, !useExample && styles.toggleLabelActive]}>
-          Real Input
-        </Text>
+        <TouchableOpacity accessibilityRole="button" onPress={() => changeMode(false)}>
+          <Text style={[styles.toggleLabel, !useExample && styles.toggleLabelActive]}>
+            Real Input
+          </Text>
+        </TouchableOpacity>
         <Switch
           value={useExample}
-          onValueChange={setUseExample}
+          onValueChange={changeMode}
           trackColor={{ false: colors.track, true: colors.highlight }}
           thumbColor={useExample ? colors.background : colors.text}
         />
-        <Text style={[styles.toggleLabel, useExample && styles.toggleLabelActive]}>Example</Text>
+        <TouchableOpacity accessibilityRole="button" onPress={() => changeMode(true)}>
+          <Text style={[styles.toggleLabel, useExample && styles.toggleLabelActive]}>Example</Text>
+        </TouchableOpacity>
       </View>
 
       <ScrollView style={styles.content}>

@@ -65,6 +65,9 @@ expect_contains "notes title uses the plain day number" "^# Day 3$" "$day_dir/no
 expect_contains "input.ts exports input" "export const input" "$day_dir/input.ts"
 expect_contains "example.ts exports example" "export const example" "$day_dir/example.ts"
 expect_contains "example.ts exports expected answers" "export const expected" "$day_dir/example.ts"
+# A new day must not fail the format check that CI runs
+"$ROOT/node_modules/.bin/prettier" --config "$ROOT/.prettierrc" --check "$day_dir/solution.ts" > /dev/null 2>&1
+pass_or_fail "generated solution.ts passes Prettier" $?
 [ ! -e "$project/src" ]
 pass_or_fail "does not register the day in any index file" $?
 

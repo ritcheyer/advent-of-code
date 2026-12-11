@@ -60,6 +60,8 @@ advent-of-code/
 │   ├── years.ts              # Feeds the registry from Metro's require.context
 │   ├── runDay.ts             # Runs both parts of a day on example or real input
 │   ├── runDay.test.ts        # Unit tests for runDay
+│   ├── checkExamples.ts      # Runs every day on its example and compares with the expected answers
+│   ├── checkExamples.test.ts # Tests for checkExamples and the check-examples command
 │   ├── theme.ts              # Tailwind palette color roles
 │   ├── theme.test.ts         # Theme tests (valid hex, no raw colors in App.tsx)
 │   └── utils/                # Shared parsing and helper utilities
@@ -68,6 +70,9 @@ advent-of-code/
 │   ├── new-day.sh            # Scaffold a day: new-day.sh <year> <day>
 │   ├── fetch-input.sh        # Download your real input: fetch-input.sh <year> <day>
 │   ├── wrap-input.sh         # Wraps raw text into an input.ts file (used by fetch-input.sh)
+│   ├── check-examples.ts     # The npm run check-examples command
+│   ├── register-alias.mjs    # Lets plain Node resolve the @/ import alias (loads alias-hook.mjs)
+│   ├── alias-hook.mjs        # The @/ alias resolver
 │   └── test-scripts.sh       # Integration tests for the scripts
 ├── templates/                # Templates for new days
 ├── App.tsx                   # Main UI with year selector and Example/Real toggle
@@ -192,7 +197,8 @@ Use utilities from `src/utils/parse.ts`:
 ```bash
 npm install                        # Install dependencies (from the public npm registry, set in .npmrc)
 npx expo start                     # Start development server
-npm test                           # Registry unit tests + script integration tests
+npm test                           # Unit tests + script integration tests
+npm run check-examples             # Run every day of every year on its example (add a year, or a year and day, after --)
 npm run typecheck                  # tsc --noEmit
 npm run lint                       # ESLint (typescript-eslint + react-hooks)
 npm run format                     # Prettier; use format:check to only verify
@@ -205,6 +211,7 @@ npm run format                     # Prettier; use format:check to only verify
 - Tests live next to the code they cover. `src/*.test.ts` run with Node's built-in test runner, and `scripts/test-scripts.sh` runs the scripts against a temporary copy of the project.
 - Tests must never contain real puzzle inputs, examples, or puzzle text, because those can't be committed.
 - Solutions are checked in the app itself: with the Example toggle on, a day shows a check mark when its output matches `expected` in `example.ts`.
+- `npm run check-examples` does the same check for every day of every year at once and exits non-zero when an answer is wrong or a day crashes. Run it after changing shared code (`src/`, the parsing utilities, the registry) to make sure earlier years still pass. It skips days with no local `example.ts`, and it can't run in CI because examples are gitignored.
 
 ## Style Guidelines
 

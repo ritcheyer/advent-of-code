@@ -1,4 +1,7 @@
 export const example = ``.trim();
 
+// Only when Part 2 comes with a different example: Part 2 runs on this one instead of `example`
+// export const part2Example = ``.trim();
+
 // Answers for the example, taken from the puzzle description
 export const expected: { part1?: number | string; part2?: number | string } = {};

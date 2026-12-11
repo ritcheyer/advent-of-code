@@ -28,15 +28,20 @@ export function runDay(
   if (!solution) return undefined;
 
   // Inputs are not committed, so they may not have been fetched yet
-  if (!registry.hasInput(year, day, useExample)) {
+  if (
+    !registry.hasInput(year, day, useExample, 1) ||
+    !registry.hasInput(year, day, useExample, 2)
+  ) {
     return { part1: '-', part2: '-', missingInput: true };
   }
 
-  const input = registry.getInput(year, day, useExample);
+  // Each part gets its own example when the day has one; the real input is the same for both
+  const input1 = registry.getInput(year, day, useExample, 1);
+  const input2 = registry.getInput(year, day, useExample, 2);
 
   try {
-    const part1 = String(solution.part1(input));
-    const part2 = String(solution.part2(input));
+    const part1 = String(solution.part1(input1));
+    const part2 = String(solution.part2(input2));
 
     // Check against expected example answers
     let part1Correct: boolean | undefined;

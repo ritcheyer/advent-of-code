@@ -11,12 +11,14 @@ export interface DaySolution {
   part2: (input: string) => number | string;
 }
 
+export type Part = 1 | 2;
+
 export interface Registry {
   getYears(): number[];
   getDays(year: number): number[];
   getSolution(year: number, day: number): DaySolution | undefined;
-  getInput(year: number, day: number, useExample: boolean): string;
-  hasInput(year: number, day: number, useExample: boolean): boolean;
+  getInput(year: number, day: number, useExample: boolean, part?: Part): string;
+  hasInput(year: number, day: number, useExample: boolean, part?: Part): boolean;
   getExpected(year: number, day: number): ExpectedAnswers;
 }
 
@@ -56,10 +58,16 @@ export function createRegistry(modules: {
 
   const yearOf = (key: string) => Number(key.split('/')[0]);
 
-  const getInput = (year: number, day: number, useExample: boolean): string => {
-    const value = useExample
-      ? loadExports(examples, year, day).example
-      : loadExports(inputs, year, day).input;
+  const getInput = (year: number, day: number, useExample: boolean, part: Part = 1): string => {
+    if (!useExample) {
+      const realInput = loadExports(inputs, year, day).input;
+      return typeof realInput === 'string' ? realInput : '';
+    }
+
+    const { example, part2Example } = loadExports(examples, year, day);
+    // Part 2 runs on its own example when the day has one; otherwise both parts share `example`
+    const value =
+      part === 2 && typeof part2Example === 'string' && part2Example ? part2Example : example;
     return typeof value === 'string' ? value : '';
   };
 
@@ -87,8 +95,8 @@ export function createRegistry(modules: {
 
     getInput,
 
-    hasInput(year, day, useExample) {
-      return getInput(year, day, useExample).length > 0;
+    hasInput(year, day, useExample, part) {
+      return getInput(year, day, useExample, part).length > 0;
     },
 
     getExpected(year, day) {

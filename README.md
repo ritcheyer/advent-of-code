@@ -31,7 +31,7 @@ To fetch your own inputs:
 
 1. Copy `.env.example` to `.env` and set `AOC_SESSION` to the session cookie from your logged-in adventofcode.com browser session.
 2. Run `./scripts/fetch-input.sh <year> <day>`.
-3. Paste the example from the puzzle description into that day's `example.ts`, with the answers the puzzle gives for it.
+3. Paste the example from the puzzle description into that day's `example.ts`, with the answers the puzzle gives for it. If Part 2 comes with a different example, export it as `part2Example` and Part 2 will run on it.
 
 ## Project Structure
 

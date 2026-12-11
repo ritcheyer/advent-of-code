@@ -22,15 +22,21 @@ const registry = createRegistry({
       solveDay03Part1: () => 1,
       solveDay03Part2: () => 2,
     },
+    './2025/day04/solution.ts': {
+      solveDay04Part1: () => 3,
+      solveDay04Part2: () => 4,
+    },
   }),
   inputs: modules({
     './2025/day01/input.ts': { input: 'real' },
     './2025/day02/input.ts': { input: 'real' },
+    './2025/day04/input.ts': { input: 'real' },
   }),
   examples: modules({
     './2025/day01/example.ts': { example: 'ex', expected: { part1: 'p1:ex', part2: 99 } },
     './2025/day02/example.ts': { example: 'ex' },
     './2025/day03/example.ts': { example: 'ex', expected: { part1: 1 } },
+    './2025/day04/example.ts': { example: 'ex' },
   }),
 });
 
@@ -67,6 +73,19 @@ describe('runDay', () => {
     const results = runDay(registry, 2025, 1, false);
     assert.equal(results?.part1Correct, undefined);
     assert.equal(results?.part2Correct, undefined);
+  });
+
+  it('flags an example that has no expected answers', () => {
+    assert.equal(runDay(registry, 2025, 4, true)?.noExpected, true);
+  });
+
+  it('does not flag an example that has at least one expected answer', () => {
+    assert.equal(runDay(registry, 2025, 1, true)?.noExpected, false);
+    assert.equal(runDay(registry, 2025, 3, true)?.noExpected, false);
+  });
+
+  it('does not flag the real input, which never has expected answers', () => {
+    assert.equal(runDay(registry, 2025, 4, false)?.noExpected, false);
   });
 
   it('flags a missing input instead of running the solution', () => {

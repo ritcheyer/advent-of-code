@@ -97,6 +97,13 @@ Days are discovered automatically from the files under `years/`, so there are no
 - Use JSDoc (`/** */`) with `@param`/`@returns` for **functions**
 - Use simple `//` comments for inline code explanations
 
+### Formatting
+
+- Claude keeps the files clean, so the user does not need to run the formatter. Run `npm run format` after editing code and again before committing.
+- `npm run format`, `npm run format:check`, and `npx prettier --write <file>` can be run without asking. They change whitespace and punctuation only, never behavior.
+- Formatting runs are for formatting only. Never use one to rename things, rewrite comments, or change logic, and if the formatter changes more than whitespace and punctuation, stop and say so.
+- Say which files the formatter changed, especially a solution file the user may have open in an editor.
+
 ### Commit Messages
 
 Use multi-line commit messages with a subject line and detailed body:

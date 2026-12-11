@@ -4,6 +4,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Version updates are paused until Advent of Code is over. Remove this line to resume them.
+    open-pull-requests-limit: 0
     groups:
       # Expo pins these together per SDK, so patch updates move as one pull request
       expo-sdk:
@@ -50,3 +52,5 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Paused along with the npm updates above.
+    open-pull-requests-limit: 0

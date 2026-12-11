@@ -21,6 +21,11 @@ module.exports = defineConfig([
     rules: { '@typescript-eslint/no-require-imports': 'off' },
   },
   {
+    // The helper scripts run in Node
+    files: ['scripts/**/*.mjs'],
+    languageOptions: { globals: globals.node },
+  },
+  {
     // Puzzle code is exploratory: new days start as stubs with unused parameters, and work in progress leaves variables behind
     files: ['years/**/*.ts'],
     rules: {

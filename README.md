@@ -70,9 +70,10 @@ npm test              # registry unit tests and script integration tests
 npm run typecheck     # TypeScript
 npm run lint          # ESLint
 npm run format:check  # Prettier (npm run format fixes it)
+npm run check-examples  # every day of every year, run on its example
 ```
 
-GitHub Actions runs all four on every push and pull request. The Node version is pinned in `.nvmrc` (use `nvm use`).
+GitHub Actions runs the first four on every push and pull request. `check-examples` needs your local example files, which are gitignored, so run it yourself after changing shared code: it makes sure the earlier years still pass. Add a year, or a year and a day, to narrow it (`npm run check-examples -- 2025 9`). The Node version is pinned in `.nvmrc` (use `nvm use`).
 
 ## About the Older Years
 

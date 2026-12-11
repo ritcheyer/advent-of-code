@@ -137,7 +137,7 @@ function Screen() {
                 (scripts/fetch-input.sh fetches real inputs).
               </Text>
             )}
-            {useExample && !results.missingInput && (
+            {results.noExpected && (
               <Text style={styles.hint}>
                 💡 Fill in expected answers in years/{selectedYear}/day
                 {String(selectedDay).padStart(2, '0')}/example.ts

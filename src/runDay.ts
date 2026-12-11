@@ -6,6 +6,8 @@ export interface Results {
   part1Correct?: boolean;
   part2Correct?: boolean;
   missingInput?: boolean;
+  // True when the example has no expected answers to check against
+  noExpected?: boolean;
 }
 
 /**
@@ -39,6 +41,7 @@ export function runDay(
     // Check against expected example answers
     let part1Correct: boolean | undefined;
     let part2Correct: boolean | undefined;
+    let noExpected = false;
 
     if (useExample) {
       const expected = registry.getExpected(year, day);
@@ -48,9 +51,10 @@ export function runDay(
       if (expected.part2 !== undefined) {
         part2Correct = part2 === String(expected.part2);
       }
+      noExpected = expected.part1 === undefined && expected.part2 === undefined;
     }
 
-    return { part1, part2, part1Correct, part2Correct };
+    return { part1, part2, part1Correct, part2Correct, noExpected };
   } catch {
     return { part1: 'Error', part2: 'Error' };
   }

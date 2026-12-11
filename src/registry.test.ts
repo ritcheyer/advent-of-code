@@ -21,10 +21,13 @@ const registry = createRegistry({
   inputs: modules({
     './2025/day01/input.ts': { input: 'real-2025-1' },
     './2025/day02/input.ts': { input: '' },
+    './2025/day05/input.ts': { input: 'real-2025-5' },
   }),
   examples: modules({
     './2025/day01/example.ts': { example: 'ex-2025-1', expected: { part1: 3, part2: 6 } },
     './2025/day02/example.ts': { example: 'ex-2025-2' },
+    './2025/day05/example.ts': { example: 'ex-2025-5', part2Example: 'ex2-2025-5' },
+    './2025/day06/example.ts': { example: 'ex-2025-6', part2Example: '' },
   }),
 });
 
@@ -90,6 +93,28 @@ describe('getInput', () => {
     assert.equal(registry.getInput(2025, 10, false), '');
     assert.equal(registry.getInput(2026, 1, true), '');
   });
+
+  it('uses the Part 2 example for Part 2 when the day has one', () => {
+    assert.equal(registry.getInput(2025, 5, true, 2), 'ex2-2025-5');
+  });
+
+  it('uses the main example for Part 1, and when no part is given', () => {
+    assert.equal(registry.getInput(2025, 5, true, 1), 'ex-2025-5');
+    assert.equal(registry.getInput(2025, 5, true), 'ex-2025-5');
+  });
+
+  it('falls back to the main example for Part 2 when there is no Part 2 example', () => {
+    assert.equal(registry.getInput(2025, 1, true, 2), 'ex-2025-1');
+  });
+
+  it('falls back to the main example when the Part 2 example is empty', () => {
+    assert.equal(registry.getInput(2025, 6, true, 2), 'ex-2025-6');
+  });
+
+  it('ignores the part for the real input', () => {
+    assert.equal(registry.getInput(2025, 5, false, 2), 'real-2025-5');
+    assert.equal(registry.getInput(2025, 5, false, 1), 'real-2025-5');
+  });
 });
 
 describe('hasInput', () => {
@@ -98,6 +123,12 @@ describe('hasInput', () => {
     assert.equal(registry.hasInput(2025, 2, false), false);
     assert.equal(registry.hasInput(2025, 2, true), true);
     assert.equal(registry.hasInput(2026, 1, false), false);
+  });
+
+  it('checks the example that the given part would run on', () => {
+    assert.equal(registry.hasInput(2025, 5, true, 2), true);
+    assert.equal(registry.hasInput(2025, 1, true, 2), true);
+    assert.equal(registry.hasInput(2026, 1, true, 2), false);
   });
 });
 

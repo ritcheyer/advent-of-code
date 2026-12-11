@@ -26,17 +26,27 @@ const registry = createRegistry({
       solveDay04Part1: () => 3,
       solveDay04Part2: () => 4,
     },
+    './2025/day05/solution.ts': {
+      solveDay05Part1: (input: string) => `p1:${input}`,
+      solveDay05Part2: (input: string) => `p2:${input}`,
+    },
   }),
   inputs: modules({
     './2025/day01/input.ts': { input: 'real' },
     './2025/day02/input.ts': { input: 'real' },
     './2025/day04/input.ts': { input: 'real' },
+    './2025/day05/input.ts': { input: 'real' },
   }),
   examples: modules({
     './2025/day01/example.ts': { example: 'ex', expected: { part1: 'p1:ex', part2: 99 } },
     './2025/day02/example.ts': { example: 'ex' },
     './2025/day03/example.ts': { example: 'ex', expected: { part1: 1 } },
     './2025/day04/example.ts': { example: 'ex' },
+    './2025/day05/example.ts': {
+      example: 'ex',
+      part2Example: 'ex2',
+      expected: { part1: 'p1:ex', part2: 'p2:ex2' },
+    },
   }),
 });
 
@@ -86,6 +96,24 @@ describe('runDay', () => {
 
   it('does not flag the real input, which never has expected answers', () => {
     assert.equal(runDay(registry, 2025, 4, false)?.noExpected, false);
+  });
+
+  it('runs each part on its own example when the day has a Part 2 example', () => {
+    const results = runDay(registry, 2025, 5, true);
+    assert.equal(results?.part1, 'p1:ex');
+    assert.equal(results?.part2, 'p2:ex2');
+  });
+
+  it('checks each part against the expected answer for its own example', () => {
+    const results = runDay(registry, 2025, 5, true);
+    assert.equal(results?.part1Correct, true);
+    assert.equal(results?.part2Correct, true);
+  });
+
+  it('runs both parts on the real input even when the day has a Part 2 example', () => {
+    const results = runDay(registry, 2025, 5, false);
+    assert.equal(results?.part1, 'p1:real');
+    assert.equal(results?.part2, 'p2:real');
   });
 
   it('flags a missing input instead of running the solution', () => {

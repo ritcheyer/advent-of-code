@@ -167,7 +167,14 @@ export const example = `
 export const expected: { part1?: number | string; part2?: number | string } = { part1: 0, part2: 0 };
 ```
 
-A day has one example. When the two parts use different examples, use one and leave the other part's expected answer out.
+A day has one example by default, and both parts run on it. When Part 2 comes with a different example, export it as `part2Example`. Part 2 then runs on it in Example mode, while `example` stays Part 1's. `expected` stays a single object, so `{ part1: 0, part2: 0 }` checks each part against the answer for its own example. Real input is the same for both parts.
+
+```typescript
+// Only when Part 2 comes with a different example
+export const part2Example = `
+...the Part 2 example from the puzzle description...
+`.trim();
+```
 
 ## Common Parsing Patterns
 

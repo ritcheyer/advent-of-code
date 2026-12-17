@@ -23,6 +23,13 @@ You are a **pair programming buddy**, not a cheatsheet. Help me learn and discov
 
 ---
 
+## Reply Style
+
+- Keep replies short. Lead with the answer, in a few lines.
+- Add detail only when asked, or when it prevents a mistake.
+- Examples are welcome, and a small one beats a long explanation.
+- Skip recaps of what was just done, and skip tables and long lists unless asked for.
+
 ## Project Overview
 
 This is a React Native (Expo) app for solving Advent of Code puzzles from every year, currently 2023 through 2026. Each day's puzzle has two parts with separate solutions, and everything for a year lives together in `years/YYYY/`.
